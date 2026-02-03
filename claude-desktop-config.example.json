@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "uptime-kuma": {
+      "command": "node",
+      "args": [
+        "/absolute/path/to/uptime-kuma-mcp/src/index.js"
+      ],
+      "env": {
+        "UPTIME_KUMA_URL": "http://localhost:3001",
+        "UPTIME_KUMA_TOKEN": "your-jwt-token-here"
+      }
+    }
+  }
+}

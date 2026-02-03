@@ -1,0 +1,333 @@
+{
+  "name": "uptime-kuma",
+  "version": "1.0.0",
+  "description": "Manage Uptime Kuma monitoring system - Monitor uptime, heartbeat, status pages and incidents",
+  "author": "OpenClaw",
+  "tags": ["monitoring", "uptime", "health-check", "status-page", "openclaw"],
+  "commands": {
+    "config": {
+      "description": "Configure connection to Uptime Kuma server",
+      "usage": "uptime-kuma config",
+      "examples": [
+        "uptime-kuma config"
+      ]
+    },
+    "login": {
+      "description": "Login to Uptime Kuma server",
+      "usage": "uptime-kuma login [options]",
+      "options": {
+        "-u, --username <username>": "Username",
+        "-p, --password <password>": "Password",
+        "-t, --token <token>": "JWT token (instead of username/password)"
+      },
+      "examples": [
+        "uptime-kuma login -u admin -p password123",
+        "uptime-kuma login -t eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+      ]
+    },
+    "monitor": {
+      "description": "Manage monitors - endpoints to be monitored",
+      "subcommands": {
+        "list": {
+          "description": "List all monitors",
+          "usage": "uptime-kuma monitor list [options]",
+          "options": {
+            "-j, --json": "Output as JSON"
+          },
+          "examples": [
+            "uptime-kuma monitor list",
+            "uptime-kuma monitor list --json"
+          ]
+        },
+        "get": {
+          "description": "View details of a monitor",
+          "usage": "uptime-kuma monitor get <id>",
+          "examples": [
+            "uptime-kuma monitor get 1"
+          ]
+        },
+        "add": {
+          "description": "Add a new monitor",
+          "usage": "uptime-kuma monitor add [options]",
+          "required": {
+            "-n, --name <name>": "Monitor name",
+            "-t, --type <type>": "Monitor type (http, ping, port, dns, keyword, etc.)"
+          },
+          "options": {
+            "-u, --url <url>": "URL to monitor (for HTTP monitors)",
+            "-h, --hostname <hostname>": "Hostname (for ping/port monitors)",
+            "-p, --port <port>": "Port number (for port monitors)",
+            "-i, --interval <seconds>": "Check interval in seconds (default: 60)"
+          },
+          "examples": [
+            "uptime-kuma monitor add -n \"My Website\" -t http -u https://example.com",
+            "uptime-kuma monitor add -n \"API Server\" -t http -u https://api.example.com -i 30",
+            "uptime-kuma monitor add -n \"Database\" -t port -h db.example.com -p 5432"
+          ]
+        },
+        "delete": {
+          "description": "Delete a monitor",
+          "usage": "uptime-kuma monitor delete <id>",
+          "examples": [
+            "uptime-kuma monitor delete 5"
+          ]
+        },
+        "pause": {
+          "description": "Pause a monitor",
+          "usage": "uptime-kuma monitor pause <id>",
+          "examples": [
+            "uptime-kuma monitor pause 3"
+          ]
+        },
+        "resume": {
+          "description": "Resume a paused monitor",
+          "usage": "uptime-kuma monitor resume <id>",
+          "examples": [
+            "uptime-kuma monitor resume 3"
+          ]
+        },
+        "heartbeats": {
+          "description": "View heartbeat history of monitor",
+          "usage": "uptime-kuma monitor heartbeats <id> [options]",
+          "options": {
+            "-p, --period <hours>": "Time period in hours (default: 24)"
+          },
+          "examples": [
+            "uptime-kuma monitor heartbeats 1",
+            "uptime-kuma monitor heartbeats 1 -p 48"
+          ]
+        }
+      }
+    },
+    "statuspage": {
+      "description": "Manage status pages - public status display pages",
+      "alias": "sp",
+      "subcommands": {
+        "list": {
+          "description": "List all status pages",
+          "usage": "uptime-kuma statuspage list",
+          "examples": [
+            "uptime-kuma statuspage list",
+            "uptime-kuma sp list"
+          ]
+        },
+        "add": {
+          "description": "Create a new status page",
+          "usage": "uptime-kuma statuspage add [options]",
+          "required": {
+            "-t, --title <title>": "Status page title",
+            "-s, --slug <slug>": "URL slug (identifier in URL)"
+          },
+          "examples": [
+            "uptime-kuma statuspage add -t \"Service Status\" -s service-status",
+            "uptime-kuma sp add -t \"API Status\" -s api"
+          ]
+        }
+      }
+    },
+    "tag": {
+      "description": "Manage tags - labels to categorize monitors",
+      "subcommands": {
+        "list": {
+          "description": "List all tags",
+          "usage": "uptime-kuma tag list",
+          "examples": [
+            "uptime-kuma tag list"
+          ]
+        },
+        "add": {
+          "description": "Add a new tag",
+          "usage": "uptime-kuma tag add [options]",
+          "required": {
+            "-n, --name <name>": "Tag name"
+          },
+          "options": {
+            "-c, --color <color>": "Tag color (hex code)"
+          },
+          "examples": [
+            "uptime-kuma tag add -n production",
+            "uptime-kuma tag add -n critical -c #ff0000"
+          ]
+        }
+      }
+    },
+    "notification": {
+      "description": "Manage notification endpoints - notification channels",
+      "alias": "notif",
+      "subcommands": {
+        "list": {
+          "description": "List all notification endpoints",
+          "usage": "uptime-kuma notification list",
+          "examples": [
+            "uptime-kuma notification list",
+            "uptime-kuma notif list"
+          ]
+        }
+      }
+    },
+    "apikey": {
+      "description": "Manage API keys - API keys for external access",
+      "subcommands": {
+        "list": {
+          "description": "List all API keys",
+          "usage": "uptime-kuma apikey list",
+          "examples": [
+            "uptime-kuma apikey list"
+          ]
+        },
+        "add": {
+          "description": "Create a new API key",
+          "usage": "uptime-kuma apikey add [options]",
+          "required": {
+            "-n, --name <name>": "API key name"
+          },
+          "options": {
+            "-e, --expires <date>": "Expiration date (ISO format)"
+          },
+          "examples": [
+            "uptime-kuma apikey add -n \"API Integration\"",
+            "uptime-kuma apikey add -n \"Temporary Key\" -e 2025-12-31"
+          ]
+        }
+      }
+    }
+  },
+  "workflows": {
+    "setup": {
+      "description": "Initial setup of Uptime Kuma CLI",
+      "steps": [
+        {
+          "step": 1,
+          "command": "uptime-kuma config",
+          "description": "Configure server URL"
+        },
+        {
+          "step": 2,
+          "command": "uptime-kuma login -u admin -p password",
+          "description": "Login to server"
+        }
+      ]
+    },
+    "add_website_monitor": {
+      "description": "Add a monitor for a website",
+      "steps": [
+        {
+          "step": 1,
+          "command": "uptime-kuma monitor add -n \"Website Name\" -t http -u https://example.com",
+          "description": "Create HTTP monitor"
+        }
+      ]
+    },
+    "create_status_page": {
+      "description": "Create a public status page",
+      "steps": [
+        {
+          "step": 1,
+          "command": "uptime-kuma statuspage add -t \"Status Page Title\" -s slug-name",
+          "description": "Create new status page"
+        }
+      ]
+    },
+    "check_monitor_health": {
+      "description": "Check health of monitors",
+      "steps": [
+        {
+          "step": 1,
+          "command": "uptime-kuma monitor list",
+          "description": "View list of all monitors and their status"
+        },
+        {
+          "step": 2,
+          "command": "uptime-kuma monitor heartbeats <id>",
+          "description": "View detailed heartbeat of specific monitor"
+        }
+      ]
+    }
+  },
+  "monitor_types": {
+    "http": "HTTP(s) endpoint - Check website/API via HTTP/HTTPS",
+    "ping": "Ping - Check if host responds to ICMP",
+    "port": "TCP Port - Check if port is open",
+    "dns": "DNS - Check DNS resolution",
+    "keyword": "HTTP(s) Keyword - Check if content contains keyword",
+    "websocket": "WebSocket - Check WebSocket connection",
+    "mqtt": "MQTT - Check MQTT broker",
+    "postgres": "PostgreSQL - Check PostgreSQL database",
+    "mysql": "MySQL/MariaDB - Check MySQL database",
+    "mongodb": "MongoDB - Check MongoDB database",
+    "redis": "Redis - Check Redis server",
+    "docker": "Docker Container - Check Docker container status",
+    "grpc-keyword": "gRPC - Check gRPC service"
+  },
+  "best_practices": [
+    "Use JWT token for login instead of storing username/password when possible",
+    "Set reasonable interval (60-300 seconds) to avoid high server load",
+    "Use tags to organize monitors by environment (production, staging, etc.)",
+    "Create public status page so customers can view service status",
+    "Setup notifications to receive alerts when issues occur",
+    "Use API keys with expiration date for external integrations"
+  ],
+  "troubleshooting": {
+    "connection_failed": {
+      "problem": "Cannot connect to Uptime Kuma server",
+      "solutions": [
+        "Check if server URL is correct (including http:// or https://)",
+        "Ensure Uptime Kuma server is running",
+        "Check if firewall/network is blocking connection",
+        "Run `uptime-kuma config` again to reconfigure"
+      ]
+    },
+    "authentication_failed": {
+      "problem": "Login failed",
+      "solutions": [
+        "Check if username/password is correct",
+        "If using token, check if token has expired",
+        "Run `uptime-kuma login` again to re-login",
+        "Check 2FA if enabled"
+      ]
+    },
+    "monitor_not_working": {
+      "problem": "Monitor not working",
+      "solutions": [
+        "Check if URL/hostname is correct",
+        "Check if port is open (for port monitors)",
+        "Check if interval is reasonable",
+        "View heartbeat history for debugging"
+      ]
+    }
+  },
+  "integration": {
+    "openclaw": {
+      "description": "Integration with OpenClaw Bot",
+      "usage": "OpenClaw bot can use this CLI to manage Uptime Kuma automatically",
+      "examples": [
+        {
+          "scenario": "Bot automatically creates monitor for new website",
+          "command": "uptime-kuma monitor add -n \"New Site\" -t http -u https://newsite.com"
+        },
+        {
+          "scenario": "Bot checks status of all monitors",
+          "command": "uptime-kuma monitor list --json"
+        },
+        {
+          "scenario": "Bot creates status page for customer",
+          "command": "uptime-kuma statuspage add -t \"Customer Status\" -s customer-123"
+        }
+      ]
+    },
+    "mcp_server": {
+      "description": "MCP Server for AI assistants",
+      "usage": "AI assistants (like Claude) can use MCP server to interact with Uptime Kuma",
+      "configuration": {
+        "serverUrl": "Uptime Kuma server URL",
+        "authentication": "JWT token or username/password",
+        "environment_variables": {
+          "UPTIME_KUMA_URL": "Server URL",
+          "UPTIME_KUMA_USERNAME": "Username (if not using token)",
+          "UPTIME_KUMA_PASSWORD": "Password (if not using token)",
+          "UPTIME_KUMA_TOKEN": "JWT token (preferred)"
+        }
+      }
+    }
+  }
+}
