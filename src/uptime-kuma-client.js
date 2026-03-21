@@ -152,8 +152,6 @@ export class UptimeKumaClient extends EventEmitter {
       maxretries: monitor.maxretries || 0,
       notificationIDList: monitor.notificationIDList || [],
       accepted_statuscodes: monitor.accepted_statuscodes || ['200-299'],
-      // Uptime Kuma v2 requires conditions field
-      conditions: monitor.conditions || '[]',
       ...monitor,
     };
     return this.emitAsync('add', monitorData);
