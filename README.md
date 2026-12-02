@@ -1,3 +1,5 @@
+<p align="center"><img src=".github/icon.png" width="128" alt="uptime-kuma-mcp"></p>
+
 # Uptime Kuma MCP Server
 
 Model Context Protocol (MCP) server and CLI tool for Uptime Kuma - Enables AI assistants and bots to interact with Uptime Kuma monitoring system.
